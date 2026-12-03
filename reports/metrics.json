@@ -1,0 +1,25 @@
+{
+  "best_model": "XGBoost",
+  "test_metrics": {
+    "Persistence Baseline": {
+      "MAE": 25.544,
+      "RMSE": 34.676,
+      "R2": 0.458
+    },
+    "Linear Regression": {
+      "MAE": 27.733,
+      "RMSE": 36.901,
+      "R2": 0.386
+    },
+    "Random Forest": {
+      "MAE": 28.008,
+      "RMSE": 37.578,
+      "R2": 0.363
+    },
+    "XGBoost": {
+      "MAE": 26.896,
+      "RMSE": 36.566,
+      "R2": 0.397
+    }
+  }
+}

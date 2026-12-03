@@ -1,0 +1,463 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+[class*="css"] {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #0F172A;
+}
+
+/* Weather.com Clean Sky-to-Slate Canvas */
+.stApp {
+  background: linear-gradient(180deg, #0D2B52 0%, #1B4F8A 220px, #0b3467 220px, #08efff 100%);
+  overflow-x: hidden;
+}
+
+header[data-testid="stHeader"] {
+  background: transparent;
+}
+
+/* Keyboard Accessibility */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #38BDF8 !important;
+  outline-offset: 2px !important;
+}
+
+/* Animations */
+@keyframes skyShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translateX(-10px);
+    opacity: 0.25;
+  }
+
+  50% {
+    transform: translateX(18px);
+    opacity: 0.45;
+  }
+
+  100% {
+    transform: translateX(-10px);
+    opacity: 0.25;
+  }
+}
+
+@keyframes rowFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes iconFloat {
+
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+
+  50% {
+    transform: translateY(-4px) scale(1.06);
+  }
+}
+
+@keyframes pulseLive {
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  }
+
+  50% {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Weather.com Animated Top Banner */
+.twc-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #0A2540, #1B4DE4, #0E7490, #0A2540);
+  background-size: 260% 260%;
+  animation: skyShift 14s ease infinite;
+  color: #FFFFFF;
+  border-radius: 18px;
+  padding: 22px 26px;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 28px rgba(10, 37, 64, 0.25);
+}
+
+.twc-banner::after {
+  content: "☁️   ☁️";
+  position: absolute;
+  right: 24px;
+  top: 14px;
+  font-size: 2.6rem;
+  pointer-events: none;
+  animation: cloudDrift 9s ease-in-out infinite;
+}
+
+.twc-city-title {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
+  margin: 0;
+  color: #FFFFFF;
+}
+
+.twc-timestamp {
+  font-size: 0.88rem;
+  color: #DBEAFE;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.twc-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22C55E;
+  display: inline-block;
+  animation: pulseLive 2s infinite;
+}
+
+/* Weather.com Horizontal Sub-Navigation Bar */
+.twc-nav {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  background: #FFFFFF;
+  padding: 8px 12px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  border: 1px solid #E2E8F0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.twc-nav a {
+  text-decoration: none;
+  color: #334155;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 10px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.twc-nav a:hover {
+  background: #1B4DE4;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Clean White Elevated Card (Weather.com Core Container) */
+.twc-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  animation: rowFadeIn 0.45s ease-out both;
+  color: #0F172A;
+}
+
+/* Section Header */
+.twc-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 26px 0 12px 0;
+  padding: 12px 16px;
+  background: #FFFFFF;
+  border-left: 5px solid #1B4DE4;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.twc-section-title {
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0;
+}
+
+.twc-section-sub {
+  font-size: 0.84rem;
+  color: #475569;
+  margin: 2px 0 0 0;
+}
+
+/* Weather.com Expandable Hour-by-Hour Accordion Row */
+.hourly-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+details.hour-row {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  animation: rowFadeIn 0.4s ease-out both;
+}
+
+details.hour-row:hover {
+  border-color: #93C5FD;
+  box-shadow: 0 6px 16px rgba(27, 77, 228, 0.1);
+  transform: translateY(-2px);
+}
+
+details.hour-row[open] {
+  border-color: #1B4DE4;
+  box-shadow: 0 8px 22px rgba(27, 77, 228, 0.14);
+}
+
+details.hour-row summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 0.9fr 0.7fr 1.5fr 1.2fr 0.9fr 1fr 24px;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #0F172A;
+}
+
+details.hour-row summary::-webkit-details-marker {
+  display: none;
+}
+
+.hr-time {
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.hr-temp {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #1B4DE4;
+}
+
+.hr-cond {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #334155;
+  font-weight: 500;
+}
+
+.hr-icon {
+  display: inline-block;
+  font-size: 1.3rem;
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+.hr-aqi-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.hr-rain,
+.hr-wind {
+  color: #475569;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.hr-chevron {
+  color: #1B4DE4;
+  font-weight: 800;
+  transition: transform 0.25s ease;
+  text-align: right;
+}
+
+details.hour-row[open] .hr-chevron {
+  transform: rotate(180deg);
+}
+
+/* Expanded Detail Panel Inside Each Hour */
+.hr-details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px 18px 18px 18px;
+  background: #F8FAFC;
+  border-top: 1px solid #E2E8F0;
+  animation: rowFadeIn 0.25s ease-out;
+}
+
+.hr-detail-box {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.hr-detail-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #64748B;
+  font-weight: 700;
+}
+
+.hr-detail-val {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin-top: 3px;
+}
+
+/* 4-in-a-Row Summary Widgets */
+.widget-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.twc-mini-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.twc-mini-card:hover {
+  transform: translateY(-3px);
+  border-color: #93C5FD;
+}
+
+.widget-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #64748B;
+  font-weight: 700;
+}
+
+.widget-value {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 4px 0;
+}
+
+.widget-desc {
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+/* Buttons & Native Metrics */
+.stButton>button,
+.stDownloadButton>button {
+  background: #1B4DE4;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  padding: 0.5rem 1.1rem;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.stButton>button:hover,
+.stDownloadButton>button:hover {
+  background: #153BB3;
+  transform: translateY(-1px);
+}
+
+[data-testid="stMetric"] {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 14px 18px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+/* Responsive Breakpoints (Tablet & Mobile Chrome) */
+@media (max-width: 900px) {
+  .widget-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  details.hour-row summary {
+    grid-template-columns: 0.9fr 0.7fr 1.3fr 1.1fr 22px;
+  }
+
+  .hr-rain,
+  .hr-wind {
+    display: none;
+  }
+
+  .hr-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .block-container {
+    padding-left: 0.7rem !important;
+    padding-right: 0.7rem !important;
+  }
+
+  .twc-banner {
+    padding: 18px 16px;
+  }
+
+  details.hour-row summary {
+    padding: 12px;
+    font-size: 0.84rem;
+    gap: 6px;
+  }
+}
