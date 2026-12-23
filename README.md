@@ -25,6 +25,39 @@ AeroSense AI uses hourly Open-Meteo weather and air-quality data for Kolkata, tr
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Data["Open-Meteo APIs"]
+    ARCH["Archive Weather API"]
+    AQ["Air Quality API"]
+    LIVE["Live 72h Forecast API"]
+  end
+
+  subgraph Pipeline["Offline Training Pipeline"]
+    ING["src/ingest.py"]
+    RAW["data/raw/*.csv"]
+    FEAT["src/features.py"]
+    PROC["kolkata_features.csv"]
+    TRN["src/train.py"]
+    MOD["models/model.joblib"]
+    REP["reports/metrics.json + CSV"]
+  end
+
+  subgraph App["Dashboard"]
+    UI["app/streamlit_app.py"]
+  end
+
+  ARCH & AQ --> ING --> RAW --> FEAT --> PROC --> TRN
+  TRN --> MOD
+  TRN --> REP
+  MOD & REP --> UI
+  LIVE & AQ -->|"34 Indian cities"| UI
+```
+
+---
+
 ## Project Structure
 
 ```text
